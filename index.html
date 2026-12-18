@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마산무학여고 배드민턴 동아리 기술 시범 앱</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jua: ['Jua', 'sans-serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF9F0',
+            creamDark: '#F5E9D3',
+            court: '#109A72',
+            courtLight: '#17B588',
+            courtDark: '#0C7D5C',
+            woodLight: '#F3D2A2',
+            woodDark: '#DFB175',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #fff6e6;
+      background-image:
+        radial-gradient(#f2dec0 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #fffaf0 0%, #fcebd2 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: #2b211a;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', sans-serif;
+    }
+
+    /* 부드러운 버튼 3D 효과 */
+    .btn-pop {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+    .btn-pop:hover {
+      transform: translateY(-2px);
+    }
+    .btn-pop:active {
+      transform: translateY(2px);
+    }
+
+    /* 반짝이 애니메이션 */
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(0.72) rotate(18deg); opacity: 0.65; }
+    }
+    .sparkle-anim {
+      animation: sparkleTwinkle 1.6s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .sparkle-anim-delay {
+      animation: sparkleTwinkle 1.9s ease-in-out 0.55s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    /* 둥실둥실 부유 애니메이션 */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .float-anim {
+      animation: floatSoft 2.8s ease-in-out infinite;
+    }
+    .float-anim-slow {
+      animation: floatSoft 3.6s ease-in-out 0.8s infinite;
+    }
+
+    /* 캐릭터 숨쉬기 */
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(2.5px) scaleY(0.985); }
+    }
+    .char-breathe {
+      animation: breathe 2.2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* 눈 깜빡임 */
+    @keyframes blinkEyes {
+      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+      48%, 98% { transform: scaleY(0.08); }
+    }
+    .char-blink {
+      animation: blinkEyes 4.2s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    /* 화면 전환 효과 */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 스매시 화면 흔들림 */
+    @keyframes courtShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-5px, 4px); }
+      30% { transform: translate(5px, -3px); }
+      45% { transform: translate(-4px, -2px); }
+      60% { transform: translate(3px, 3px); }
+      75% { transform: translate(-2px, 1px); }
+    }
+    .shake-impact {
+      animation: courtShake 0.32s ease-out;
+    }
+
+    /* 미니맵 및 낙하 펄스 */
+    @keyframes pulseRing {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 1.3s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. 첫 화면 (시작 화면) ==================== -->
+  <section id="startScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="screen-enter w-full max-w-xl bg-cream border-4 border-[#3B2D24] rounded-[2rem] shadow-[0_12px_0_#3B2D24] p-6 sm:p-10 text-center relative overflow-hidden">
+      <!-- 배경 장식 원 -->
+      <div class="absolute -top-12 -left-12 w-36 h-36 bg-[#FDE68A]/50 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-14 -right-14 w-44 h-44 bg-[#A7F3D0]/50 rounded-full pointer-events-none"></div>
+
+      <!-- 상단 배지 (마산무학여고 배드민턴 동아리) -->
+      <div class="relative inline-flex items-center gap-2 bg-emerald-600 text-white font-jua text-base sm:text-lg px-5 py-1.5 rounded-full border-2 border-[#3B2D24] shadow-[0_3px_0_#3B2D24] mb-5">
+        <span>🏸 마산무학여고 배드민턴 동아리</span>
+      </div>
+
+      <!-- 중앙 캐릭터 -->
+      <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-2">
+        <svg class="float-anim absolute top-10 -left-2 w-10 h-10 sm:w-12 sm:h-12 drop-shadow" viewBox="0 0 64 64">
+          <g transform="rotate(35 32 32)">
+            <path d="M18 14 L46 14 L38 42 L26 42 Z" fill="#FFFFFF" stroke="#1C1613" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="25" y1="14" x2="29" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <line x1="32" y1="14" x2="32" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <line x1="39" y1="14" x2="35" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <rect x="24" y="34" width="16" height="4" fill="#EF4444" stroke="#1C1613" stroke-width="1.5"/>
+            <circle cx="32" cy="48" r="8" fill="#FCE8D0" stroke="#1C1613" stroke-width="3"/>
+          </g>
+        </svg>
+
+        <svg class="float-anim-slow absolute bottom-12 -right-2 w-9 h-9 sm:w-11 sm:h-11 drop-shadow" viewBox="0 0 64 64">
+          <g transform="rotate(-125 32 32)">
+            <path d="M18 14 L46 14 L38 42 L26 42 Z" fill="#FFFFFF" stroke="#1C1613" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="25" y1="14" x2="29" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <line x1="32" y1="14" x2="32" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <line x1="39" y1="14" x2="35" y2="42" stroke="#1C1613" stroke-width="1.8"/>
+            <rect x="24" y="34" width="16" height="4" fill="#10B981" stroke="#1C1613" stroke-width="1.5"/>
+            <circle cx="32" cy="48" r="8" fill="#FCE8D0" stroke="#1C1613" stroke-width="3"/>
+          </g>
+        </svg>
+
+        <svg viewBox="0 0 260 270" class="w-full h-full overflow-visible">
+          <text x="130" y="48" text-anchor="middle" font-family="'Jua', sans-serif" font-size="38" fill="#1C1613" letter-spacing="1">하잉~</text>
+
+          <g class="sparkle-anim" transform="translate(36, 95)">
+            <path d="M0,-20 C3,-5 5,-3 20,0 C5,3 3,5 0,20 C-3,5 -5,3 -20,0 C-5,-3 -3,-5 0,-20 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+          <g class="sparkle-anim-delay" transform="translate(224, 90)">
+            <path d="M0,-20 C3,-5 5,-3 20,0 C5,3 3,5 0,20 C-3,5 -5,3 -20,0 C-5,-3 -3,-5 0,-20 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+
+          <g class="char-breathe">
+            <path d="M 65 245 C 56 205, 58 148, 68 122 C 58 110, 62 84, 82 82 C 94 81, 102 88, 106 94 C 120 88, 140 88, 154 94 C 158 88, 166 81, 178 82 C 198 84, 202 110, 192 122 C 202 148, 204 205, 195 245 Z"
+                  fill="#FCE8D0" stroke="#1C1613" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <ellipse cx="130" cy="236" rx="43" ry="30" fill="#FFFFFF"/>
+            <g class="char-blink">
+              <ellipse cx="101" cy="126" rx="14" ry="11" fill="#1C1613" transform="rotate(-10 101 126)"/>
+              <ellipse cx="100" cy="123" rx="9" ry="5.8" fill="#FFFFFF" transform="rotate(-10 100 123)"/>
+              <ellipse cx="159" cy="126" rx="14" ry="11" fill="#1C1613" transform="rotate(10 159 126)"/>
+              <ellipse cx="160" cy="123" rx="9" ry="5.8" fill="#FFFFFF" transform="rotate(10 160 123)"/>
+            </g>
+            <ellipse cx="83" cy="154" rx="19" ry="12" fill="#FBA982" opacity="0.88"/>
+            <ellipse cx="177" cy="154" rx="19" ry="12" fill="#FBA982" opacity="0.88"/>
+            <path d="M 120 150 Q 130 144 140 150 L 136 180 Q 130 186 124 180 Z"
+                  fill="#EE7E99" stroke="#1C1613" stroke-width="3.8" stroke-linejoin="round"/>
+            <path d="M 118 148 Q 118 139 130 140 Q 142 139 142 148 Q 136 154 130 149 Q 124 154 118 148 Z"
+                  fill="#FFFFFF" stroke="#1C1613" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="130" cy="139" rx="5" ry="2.8" fill="#1C1613"/>
+            <g transform="rotate(-18 68 188)">
+              <path d="M 52 212 C 42 180, 44 138, 60 135 C 76 132, 82 168, 86 206"
+                    fill="#FCE8D0" stroke="#1C1613" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="54" cy="150" r="3.1" fill="#FBA982"/>
+              <circle cx="61" cy="146" r="3.2" fill="#FBA982"/>
+              <circle cx="68" cy="149" r="3.1" fill="#FBA982"/>
+              <ellipse cx="62" cy="158" rx="6.2" ry="5" fill="#FBA982"/>
+            </g>
+            <g transform="rotate(18 192 188)">
+              <path d="M 208 212 C 218 180, 216 138, 200 135 C 184 132, 178 168, 174 206"
+                    fill="#FCE8D0" stroke="#1C1613" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="192" cy="149" r="3.1" fill="#FBA982"/>
+              <circle cx="199" cy="146" r="3.2" fill="#FBA982"/>
+              <circle cx="206" cy="150" r="3.1" fill="#FBA982"/>
+              <ellipse cx="198" cy="158" rx="6.2" ry="5" fill="#FBA982"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="font-jua text-2xl sm:text-4xl text-[#2B211A] leading-snug mb-6 break-keep">
+        마산무학여고 배드민턴 동아리<br class="sm:hidden" /> 소개를 시작하시겠습니까?
+      </h1>
+
+      <button id="startBtn"
+        class="btn-pop relative inline-flex items-center justify-center gap-2 w-full sm:w-auto px-12 py-4 bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-jua text-2xl sm:text-3xl rounded-2xl border-4 border-[#2B211A] shadow-[0_7px_0_#2B211A] active:shadow-[0_2px_0_#2B211A] cursor-pointer">
+        <span>시작하기</span>
+        <span class="text-xl">🏸</span>
+      </button>
+
+      <p class="text-xs sm:text-sm text-[#7A6351] mt-5 font-medium">
+        클리어 · 푸시 · 스매시 · 드롭 · 헤어핀 · 드라이브의 궤적을 한눈에 배워보세요!
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 메인 기술 시범 화면 ==================== -->
+  <main id="mainScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+    
+    <!-- 상단 바 -->
+    <header class="bg-cream border-3 border-[#3B2D24] rounded-2xl px-4 py-3 shadow-[0_5px_0_#3B2D24] flex flex-wrap items-center justify-between gap-3" style="border-width:3px;">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500 border-2 border-[#3B2D24] flex items-center justify-center text-xl shadow-[0_2px_0_#3B2D24]">
+          🏸
+        </div>
+        <div>
+          <h2 class="font-jua text-xl sm:text-2xl text-[#2B211A] leading-none">마산무학여고 배드민턴 동아리</h2>
+          <p class="text-xs text-[#7A6351] mt-0.5">귀여운 에이스 곰돌이와 함께하는 6가지 핵심 기술!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="soundToggleBtn"
+          class="btn-pop px-3.5 py-2 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border-2 border-[#3B2D24] shadow-[0_3px_0_#3B2D24] font-jua text-sm sm:text-base flex items-center gap-1.5 cursor-pointer">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">소리 ON</span>
+        </button>
+        <button id="homeBtn"
+          class="btn-pop px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border-2 border-[#3B2D24] shadow-[0_3px_0_#3B2D24] font-jua text-sm sm:text-base cursor-pointer">
+          처음으로
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 코트 스테이지 카드 -->
+    <section class="bg-cream rounded-3xl border-[#3B2D24] shadow-[0_8px_0_#3B2D24] p-3 sm:p-4 flex flex-col gap-3" style="border-width:4px;">
+      
+      <!-- 코트 상단 컨트롤 바 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <span id="stageBadge" class="font-jua text-sm sm:text-base px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-700/30">
+            대기 중 · 기술을 골라주세요!
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="replayBtn" disabled
+            class="btn-pop disabled:opacity-45 disabled:cursor-not-allowed px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 border-2 border-[#3B2D24] shadow-[0_2px_0_#3B2D24] font-jua text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+            <span>🔄</span> 다시 보기
+          </button>
+          <button id="slowMoBtn"
+            class="btn-pop px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#3B2D24] shadow-[0_2px_0_#3B2D24] font-jua text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+            <span>🐢</span> <span id="slowMoLabel">느리게 보기 (0.5x)</span>
+          </button>
+          <button id="compareBtn"
+            class="btn-pop px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 border-2 border-[#3B2D24] shadow-[0_2px_0_#3B2D24] font-jua text-xs sm:text-sm flex items-center gap-1 cursor-pointer">
+            <span>📊</span> <span id="compareLabel">이전 궤적 비교</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SVG 체육관 스테이지 -->
+      <div id="courtStageWrap" class="w-full rounded-2xl overflow-hidden border-3 border-[#3B2D24] bg-[#E8F4FA] shadow-inner" style="border-width:3px;">
+        <svg id="courtSvg" viewBox="0 0 960 440" class="w-full h-auto block select-none">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="68%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#E2E8F0"/>
+            </linearGradient>
+            <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8BE84"/>
+              <stop offset="100%" stop-color="#D49E5A"/>
+            </linearGradient>
+            <linearGradient id="courtMatGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14B88A"/>
+              <stop offset="100%" stop-color="#0D8B67"/>
+            </linearGradient>
+            <pattern id="netPattern" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.72"/>
+            </pattern>
+            <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="960" height="315" fill="url(#wallGrad)"/>
+          <g opacity="0.65">
+            <rect x="70" y="45" width="110" height="125" rx="8" fill="#BAE6FD" stroke="#94A3B8" stroke-width="4"/>
+            <line x1="125" y1="45" x2="125" y2="170" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="70" y1="108" x2="180" y2="108" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="235" y="45" width="110" height="125" rx="8" fill="#BAE6FD" stroke="#94A3B8" stroke-width="4"/>
+            <line x1="290" y1="45" x2="290" y2="170" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="235" y1="108" x2="345" y2="108" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="615" y="45" width="110" height="125" rx="8" fill="#BAE6FD" stroke="#94A3B8" stroke-width="4"/>
+            <line x1="670" y1="45" x2="670" y2="170" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="615" y1="108" x2="725" y2="108" stroke="#94A3B8" stroke-width="3"/>
+            <rect x="780" y="45" width="110" height="125" rx="8" fill="#BAE6FD" stroke="#94A3B8" stroke-width="4"/>
+            <line x1="835" y1="45" x2="835" y2="170" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="780" y1="108" x2="890" y2="108" stroke="#94A3B8" stroke-width="3"/>
+          </g>
+          <rect x="0" y="255" width="960" height="60" fill="#E9D5B7"/>
+          <line x1="0" y1="255" x2="960" y2="255" stroke="#BFA07A" stroke-width="3"/>
+          <g>
+            <polygon points="220,16 320,16 390,260 150,260" fill="url(#lampGlow)"/>
+            <polygon points="640,16 740,16 810,260 570,260" fill="url(#lampGlow)"/>
+            <rect x="210" y="8" width="120" height="12" rx="4" fill="#64748B"/>
+            <rect x="220" y="16" width="100" height="6" rx="2" fill="#FEF08A"/>
+            <rect x="630" y="8" width="120" height="12" rx="4" fill="#64748B"/>
+            <rect x="640" y="16" width="100" height="6" rx="2" fill="#FEF08A"/>
+          </g>
+          <rect x="0" y="315" width="960" height="125" fill="url(#woodGrad)"/>
+          <g stroke="#C68E49" stroke-width="1.5" opacity="0.45">
+            <line x1="0" y1="335" x2="960" y2="335"/>
+            <line x1="0" y1="358" x2="960" y2="358"/>
+            <line x1="0" y1="384" x2="960" y2="384"/>
+            <line x1="0" y1="412" x2="960" y2="412"/>
+          </g>
+          <polygon points="56,332 904,332 940,398 20,398" fill="url(#courtMatGrad)" stroke="#0A664C" stroke-width="3"/>
+          <polygon points="480,332 605,332 612,398 480,398" fill="#34D399" opacity="0.18"/>
+          <polygon points="605,332 765,332 782,398 612,398" fill="#FDE047" opacity="0.14"/>
+          <polygon points="765,332 904,332 940,398 782,398" fill="#FB923C" opacity="0.16"/>
+          <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+            <line x1="60" y1="334" x2="26" y2="396"/>
+            <line x1="900" y1="334" x2="934" y2="396"/>
+            <line x1="355" y1="334" x2="348" y2="396" stroke-width="3" opacity="0.9"/>
+            <line x1="605" y1="334" x2="612" y2="396" stroke-width="3" opacity="0.9"/>
+            <line x1="765" y1="334" x2="782" y2="396" stroke-width="2" stroke-dasharray="6,6" opacity="0.65"/>
+            <line x1="56" y1="332" x2="904" y2="332" stroke-width="3"/>
+            <line x1="20" y1="398" x2="940" y2="398" stroke-width="4"/>
+          </g>
+          <g font-family="'Jua', sans-serif" text-anchor="middle">
+            <text x="235" y="424" font-size="14" fill="#5C4430">우리 편 코트 (시범 구역)</text>
+            <text x="545" y="370" font-size="15" fill="#FFFFFF" stroke="#065F46" stroke-width="3" paint-order="stroke">앞쪽 코트</text>
+            <text x="545" y="387" font-size="11.5" fill="#ECFDF5">(네트 앞)</text>
+            <text x="692" y="370" font-size="15" fill="#FFFFFF" stroke="#065F46" stroke-width="3" paint-order="stroke">중간 코트</text>
+            <text x="692" y="387" font-size="11.5" fill="#ECFDF5">(중위)</text>
+            <text x="842" y="370" font-size="15" fill="#FFFFFF" stroke="#065F46" stroke-width="3" paint-order="stroke">뒤쪽 코트</text>
+            <text x="842" y="387" font-size="11.5" fill="#ECFDF5">(후위)</text>
+          </g>
+
+          <g id="prevTrailLayer" opacity="0.5"></g>
+          <g id="activeTrailLayer">
+            <path id="guidePath" d="" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10,8" stroke-linecap="round" opacity="0"/>
+            <path id="liveTrailPath" d="" fill="none" stroke="#FDE047" stroke-width="5" stroke-linecap="round" opacity="0"/>
+          </g>
+
+          <!-- 캐릭터 -->
+          <g id="playerWrapper" transform="translate(320, 275)">
+            <ellipse id="playerShadow" cx="0" cy="84" rx="46" ry="11" fill="#064E3B" opacity="0.32"/>
+            <g id="playerBody">
+              <g class="char-breathe">
+                <g id="leftArmGroup" transform="translate(-36, 18) rotate(-25)">
+                  <path d="M 4 0 C -12 8, -22 24, -14 34 C -6 40, 8 28, 12 10" fill="#FCE8D0" stroke="#1C1613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <path d="M -42 82 C -48 50, -46 4, -36 -18 C -46 -28, -42 -52, -26 -54 C -16 -55, -10 -48, -6 -43 C 6 -48, 22 -48, 32 -43 C 36 -48, 42 -55, 52 -54 C 68 -52, 72 -28, 62 -18 C 72 4, 74 50, 68 82 Z" transform="translate(-13, 0)" fill="#FCE8D0" stroke="#1C1613" stroke-width="4" stroke-linejoin="round"/>
+                <ellipse cx="0" cy="68" rx="31" ry="20" fill="#FFFFFF"/>
+                <g class="char-blink" transform="translate(8, -12)">
+                  <ellipse id="eyeL" cx="-16" cy="-4" rx="10" ry="8" fill="#1C1613" transform="rotate(-6 -16 -4)"/>
+                  <ellipse id="eyeR" cx="22" cy="-4" rx="10" ry="8" fill="#1C1613" transform="rotate(6 22 -4)"/>
+                </g>
+                <ellipse cx="-18" cy="8" rx="13" ry="8" fill="#FBA982" opacity="0.88"/>
+                <ellipse cx="38" cy="8" rx="13" ry="8" fill="#FBA982" opacity="0.88"/>
+                <path id="playerMouth" d="M 3 5 Q 11 1 19 5 L 16 25 Q 11 29 6 25 Z" fill="#EE7E99" stroke="#1C1613" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M 2 3 Q 2 -4 11 -3 Q 20 -4 20 3 Q 15 8 11 4 Q 7 8 2 3 Z" fill="#FFFFFF" stroke="#1C1613" stroke-width="2.6" stroke-linejoin="round"/>
+                <ellipse cx="11" cy="-3" rx="3.8" ry="2.2" fill="#1C1613"/>
+                <ellipse cx="-18" cy="82" rx="14" ry="7" fill="#FCE8D0" stroke="#1C1613" stroke-width="3.5"/>
+                <ellipse cx="22" cy="82" rx="14" ry="7" fill="#FCE8D0" stroke="#1C1613" stroke-width="3.5"/>
+                <g id="racketArmGroup" transform="translate(36, 16) rotate(-35)">
+                  <path d="M -8 6 C 8 2, 24 -4, 30 -16 C 36 -26, 22 -34, 12 -24 C 4 -16, -4 -8, -10 2" fill="#FCE8D0" stroke="#1C1613" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g id="racketSvg" transform="translate(24, -22) rotate(-25)">
+                    <rect x="-3" y="-6" width="6" height="22" rx="2" fill="#3B82F6" stroke="#1C1613" stroke-width="2"/>
+                    <line x1="0" y1="-6" x2="0" y2="-48" stroke="#1C1613" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="0" cy="-70" rx="15" ry="22" fill="#FFFFFF" fill-opacity="0.3" stroke="#EF4444" stroke-width="4"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g id="speechBubble" transform="translate(0, -108)">
+              <rect x="-125" y="-34" width="250" height="44" rx="22" fill="#FFFFFF" stroke="#1C1613" stroke-width="3.5"/>
+              <polygon points="-10,10 10,10 0,24" fill="#FFFFFF" stroke="#1C1613" stroke-width="3.5" stroke-linejoin="round"/>
+              <text id="speechText" x="0" y="-5" text-anchor="middle" font-family="'Jua', sans-serif" font-size="18" fill="#1C1613">아래에서 보여줄 기술을 골라줘! ✨</text>
+            </g>
+          </g>
+
+          <g id="badmintonNet">
+            <rect x="476" y="218" width="8" height="150" rx="2" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+            <rect x="473" y="228" width="14" height="72" fill="url(#netPattern)" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="471" y="222" width="18" height="9" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+            <text x="480" y="211" text-anchor="middle" font-family="'Jua', sans-serif" font-size="13" fill="#334155">네트</text>
+          </g>
+
+          <g id="impactFxLayer"></g>
+          <g id="landingMarkerLayer"></g>
+
+          <g id="shuttlecock" transform="translate(360, 260)" opacity="0">
+            <g transform="rotate(90)">
+              <path d="M-11 -16 L11 -16 L6 6 L-6 6 Z" fill="#FFFFFF" stroke="#1C1613" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="-7" y="0" width="14" height="3.2" fill="#EF4444" stroke="#1C1613" stroke-width="1"/>
+              <circle cx="0" cy="10" r="6" fill="#FCE8D0" stroke="#1C1613" stroke-width="2.2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 6가지 기술 선택 버튼 -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 pt-1">
+        <button data-skill="clear" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-sky-100 hover:bg-sky-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#0C4A6E]">클리어</span>
+          <span class="text-[11px] font-bold text-sky-800/80">높고 멀리!</span>
+        </button>
+        <button data-skill="push" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-amber-100 hover:bg-amber-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#78350F]">푸시</span>
+          <span class="text-[11px] font-bold text-amber-800/80">톡 밀어넣기</span>
+        </button>
+        <button data-skill="smash" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-rose-100 hover:bg-rose-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#881337]">스매시</span>
+          <span class="text-[11px] font-bold text-rose-800/80">강력 내리꽂기</span>
+        </button>
+        <button data-skill="drop" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-teal-100 hover:bg-teal-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#134E4A]">드롭</span>
+          <span class="text-[11px] font-bold text-teal-800/80">살짝 앞쪽에</span>
+        </button>
+        <button data-skill="hairpin" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-violet-100 hover:bg-violet-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#4C1D95]">헤어핀</span>
+          <span class="text-[11px] font-bold text-violet-800/80">네트 코앞 ∩</span>
+        </button>
+        <button data-skill="drive" class="skill-btn btn-pop p-3 rounded-2xl border-3 border-[#3B2D24] bg-orange-100 hover:bg-orange-200 shadow-[0_4px_0_#3B2D24] flex flex-col items-center gap-1 cursor-pointer" style="border-width:3px;">
+          <span class="font-jua text-lg sm:text-xl text-[#7C2D12]">드라이브</span>
+          <span class="text-[11px] font-bold text-orange-800/80">수평 빠른샷</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 조건 2에 따른 '다음' 버튼 추가 (기술 시범 페이지 하단) -->
+    <div class="flex justify-end pb-4">
+      <button id="toGripBtn" class="btn-pop px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-jua text-xl rounded-2xl border-3 border-[#3B2D24] shadow-[0_5px_0_#3B2D24] flex items-center gap-2 cursor-pointer">
+        <span>다음: 그립 잡는 법 보기</span>
+        <span>👉</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 3. 그립 시범 페이지 (조건 2) ==================== -->
+  <section id="gripScreen" class="hidden min-h-screen max-w-4xl w-full mx-auto px-4 py-8 flex flex-col justify-center gap-6">
+    <div class="screen-enter bg-cream border-4 border-[#3B2D24] rounded-[2rem] shadow-[0_12px_0_#3B2D24] p-6 sm:p-10 flex flex-col gap-6">
+      <div class="text-center">
+        <span class="font-jua text-sm px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-600/30">
+          🏸 기초 마스터 가이드
+        </span>
+        <h2 class="font-jua text-2xl sm:text-4xl text-[#2B211A] mt-2">라켓 그립(잡는 법) 시청각 가이드</h2>
+        <p class="text-sm sm:text-base text-[#6E5643] mt-1">올바른 그립은 모든 배드민턴 기술의 기본입니다!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 포핸드 그립 카드 -->
+        <div class="bg-white rounded-2xl border-3 border-[#3B2D24] p-5 shadow-[0_4px_0_#3B2D24] flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🤝</span>
+            <h3 class="font-jua text-xl text-[#0C4A6E]">1. 포핸드 그립 (악수 그립)</h3>
+          </div>
+          <p class="text-sm text-[#4B3A2E] leading-relaxed">
+            라켓을 세운 상태에서 마치 사람과 악수를 하듯이 자연스럽게 손잡이를 감싸 쥡니다. 엄지와 검지 사이가 V자 모양이 되도록 하는 것이 핵심 포인트!
+          </p>
+          <div class="bg-sky-50 rounded-xl p-3 border border-sky-200 text-xs font-medium text-sky-900">
+            💡 <strong>팁:</strong> 너무 꽉 쥐면 손목 스냅을 쓰기 어려우니 가볍게 쥐어주세요.
+          </div>
+        </div>
+
+        <!-- 백핸드 그립 카드 -->
+        <div class="bg-white rounded-2xl border-3 border-[#3B2D24] p-5 shadow-[0_4px_0_#3B2D24] flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">👍</span>
+            <h3 class="font-jua text-xl text-[#78350F]">2. 백핸드 그립 (엄지 누르기)</h3>
+          </div>
+          <p class="text-sm text-[#4B3A2E] leading-relaxed">
+            포핸드 상태에서 엄지손가락을 넓은 면 위에 살포시 얹고 지지합니다. 네트 앞이나 수비 시 빠른 대처에 매우 유리한 그립법입니다.
+          </p>
+          <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 text-xs font-medium text-amber-900">
+            💡 <strong>팁:</strong> 엄지 힘으로 콕을 밀어쳐야 강한 백핸드가 나갑니다!
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 다음 버튼 -->
+      <div class="flex items-center justify-between pt-4 border-t-2 border-[#E5D5BA]">
+        <button id="backToMainBtn" class="btn-pop px-6 py-3 bg-stone-200 hover:bg-stone-300 text-[#3B2D24] font-jua text-lg rounded-2xl border-3 border-[#3B2D24] shadow-[0_4px_0_#3B2D24] cursor-pointer">
+          ⬅️ 이전으로
+        </button>
+        <button id="toSportsBtn" class="btn-pop px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-jua text-xl rounded-2xl border-3 border-[#3B2D24] shadow-[0_5px_0_#3B2D24] flex items-center gap-2 cursor-pointer">
+          <span>다음: 스포츠맨십 알아보기</span>
+          <span>👉</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 스포츠맨십 페이지 (조건 3) ==================== -->
+  <section id="sportsmanshipScreen" class="hidden min-h-screen max-w-4xl w-full mx-auto px-4 py-8 flex flex-col justify-center gap-6">
+    <div class="screen-enter bg-cream border-4 border-[#3B2D24] rounded-[2rem] shadow-[0_12px_0_#3B2D24] p-6 sm:p-10 flex flex-col gap-6">
+      <div class="text-center">
+        <span class="font-jua text-sm px-4 py-1 rounded-full bg-amber-100 text-amber-800 border-2 border-amber-600/30">
+          🏆 마산무학여고 스포츠 정신
+        </span>
+        <h2 class="font-jua text-2xl sm:text-4xl text-[#2B211A] mt-2">배드민턴 스포츠맨십</h2>
+        <p class="text-sm sm:text-base text-[#6E5643] mt-1">실력보다 중요한 서로를 향한 배려와 매너!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border-3 border-[#3B2D24] p-4 shadow-[0_4px_0_#3B2D24] text-center flex flex-col gap-2">
+          <div class="text-3xl">🤝</div>
+          <h3 class="font-jua text-lg text-[#2B211A]">정정당당한 페어플레이</h3>
+          <p class="text-xs text-[#5C4430] leading-relaxed">
+            승패를 떠나 규칙을 준수하고 최선을 다해 경기에 임하는 자세를 가집니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-3 border-[#3B2D24] p-4 shadow-[0_4px_0_#3B2D24] text-center flex flex-col gap-2">
+          <div class="text-3xl">🙇‍♀️</div>
+          <h3 class="font-jua text-lg text-[#2B211A]">상대와 심판 존중</h3>
+          <p class="text-xs text-[#5C4430] leading-relaxed">
+            상대방의 좋은 플레이에는 박수를 치고, 경기 전후로 정중하게 인사합니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-3 border-[#3B2D24] p-4 shadow-[0_4px_0_#3B2D24] text-center flex flex-col gap-2">
+          <div class="text-3xl">✨</div>
+          <h3 class="font-jua text-lg text-[#2B211A]">코트 매너와 배려</h3>
+          <p class="text-xs text-[#5C4430] leading-relaxed">
+            셔틀콕을 넘겨줄 때 공손히 건네고, 동아리 친구들과 함께 즐겁게 웃으며 운동합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 하단 종료 버튼 (조건 3) -->
+      <div class="flex items-center justify-between pt-4 border-t-2 border-[#E5D5BA]">
+        <button id="backToGripBtn" class="btn-pop px-6 py-3 bg-stone-200 hover:bg-stone-300 text-[#3B2D24] font-jua text-lg rounded-2xl border-3 border-[#3B2D24] shadow-[0_4px_0_#3B2D24] cursor-pointer">
+          ⬅️ 이전으로
+        </button>
+        <button id="toFinalBtn" class="btn-pop px-8 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-jua text-xl rounded-2xl border-3 border-[#3B2D24] shadow-[0_5px_0_#3B2D24] flex items-center gap-2 cursor-pointer">
+          <span>종료 및 소감 나누기</span>
+          <span>🎁</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 최종 소감/종료 페이지 (조건 4) ==================== -->
+  <section id="finalScreen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="screen-enter w-full max-w-xl bg-cream border-4 border-[#3B2D24] rounded-[2rem] shadow-[0_12px_0_#3B2D24] p-6 sm:p-10 text-center relative overflow-hidden cursor-pointer" id="dialogueBox">
+      <!-- 배경 장식 -->
+      <div class="absolute -top-12 -left-12 w-36 h-36 bg-[#FDE68A]/50 rounded-full pointer-events-none"></div>
+      
+      <div class="relative inline-flex items-center gap-2 bg-rose-600 text-white font-jua text-base px-5 py-1.5 rounded-full border-2 border-[#3B2D24] shadow-[0_3px_0_#3B2D24] mb-4">
+        <span>💌 곰돌이의 진심 어린 편지</span>
+      </div>
+
+      <!-- 곰돌이 캐릭터 -->
+      <div class="relative mx-auto w-48 h-48 flex items-center justify-center my-2">
+        <svg viewBox="0 0 260 270" class="w-full h-full overflow-visible">
+          <g class="char-breathe">
+            <path d="M 65 245 C 56 205, 58 148, 68 122 C 58 110, 62 84, 82 82 C 94 81, 102 88, 106 94 C 120 88, 140 88, 154 94 C 158 88, 166 81, 178 82 C 198 84, 202 110, 192 122 C 202 148, 204 205, 195 245 Z" fill="#FCE8D0" stroke="#1C1613" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <ellipse cx="130" cy="236" rx="43" ry="30" fill="#FFFFFF"/>
+            <g class="char-blink">
+              <ellipse cx="101" cy="126" rx="14" ry="11" fill="#1C1613"/>
+              <ellipse cx="159" cy="126" rx="14" ry="11" fill="#1C1613"/>
+            </g>
+            <ellipse cx="83" cy="154" rx="19" ry="12" fill="#FBA982" opacity="0.88"/>
+            <ellipse cx="177" cy="154" rx="19" ry="12" fill="#FBA982" opacity="0.88"/>
+            <path d="M 120 150 Q 130 144 140 150 L 136 180 Q 130 186 124 180 Z" fill="#EE7E99" stroke="#1C1613" stroke-width="3.8" stroke-linejoin="round"/>
+            <path d="M 118 148 Q 118 139 130 140 Q 142 139 142 148 Q 136 154 130 149 Q 124 154 118 148 Z" fill="#FFFFFF" stroke="#1C1613" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="130" cy="139" rx="5" ry="2.8" fill="#1C1613"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 말풍선 대사 박스 (클릭시 한 소절씩 넘어감) -->
+      <div class="bg-white border-3 border-[#3B2D24] rounded-2xl p-5 shadow-[0_4px_0_#3B2D24] my-4 min-h-[110px] flex flex-col justify-center items-center">
+        <p id="dialogueText" class="font-jua text-lg sm:text-xl text-[#2B211A] leading-relaxed break-keep">
+          배드민턴 동아리 수업은 어땠어?
+        </p>
+        <span id="dialogueGuide" class="text-xs text-rose-600 font-bold mt-2 animate-bounce">
+          👉 화면을 터치해서 다음 이야기를 들어보세요!
+        </span>
+      </div>
+
+      <!-- 처음으로 버튼 (마지막 문장 도달 시 활성화) -->
+      <div id="restartContainer" class="hidden mt-4">
+        <button id="restartBtn" class="btn-pop px-8 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-jua text-xl rounded-2xl border-3 border-[#3B2D24] shadow-[0_5px_0_#3B2D24] cursor-pointer">
+           처음으로 돌아가기 🏸
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ==================== 1. 6가지 기술 데이터 ====================
+    const SKILLS = {
+      clear: {
+        name: '클리어 (Clear)',
+        shortName: '클리어',
+        tag: '수비 · 전개형',
+        bubble: '클리어~!',
+        color: '#0284C7',
+        trailColor: '#38BDF8',
+        zoneShort: '뒤쪽 코트 (후위)',
+        zoneDesc: '상대 코트 뒤쪽 (엔드라인 근처 후위)',
+        heightLabel: '매우 높음 (5/5)',
+        heightPct: 100,
+        speedLabel: '보통 (3/5)',
+        speedPct: 60,
+        desc: '셔틀콕을 높고 멀리 보내 상대방을 코트 맨 뒤로 밀어내는 기본 기술이에요.',
+        tip: '상대방이 네트 앞에 붙어 있을 때 사용하면 빈 공간을 크게 만들 수 있어요!',
+        duration: 1250,
+        playerStart: { x: 300, y: 275, rot: -6 },
+        playerHit: { x: 325, y: 268, rot: -10, armRot: -95 },
+        start: { x: 368, y: 215 },
+        ctrl: { x: 540, y: -15 },
+        end: { x: 878, y: 360 },
+        miniEnd: { x: 286, y: 92.5 },
+        sound: 'clear',
+      },
+      push: {
+        name: '푸시 (Push)',
+        shortName: '푸시',
+        tag: '공격형 네트',
+        bubble: '푸시 톡!',
+        color: '#D97706',
+        trailColor: '#FBBF24',
+        zoneShort: '앞~중간 코트',
+        zoneDesc: '상대 코트 앞~중간 코트 (숏 서비스 라인 뒤~중위)',
+        heightLabel: '낮음 (1.5/5)',
+        heightPct: 30,
+        speedLabel: '빠름 (4/5)',
+        speedPct: 80,
+        desc: '네트 위로 뜬 셔틀콕을 손목 힘으로 상대 앞~중간 빈 공간에 빠르게 밀어 넣는 기술이에요.',
+        tip: '크게 휘두르지 말고 손목 스냅으로 짧고 간결하게 치는 게 핵심!',
+        duration: 580,
+        playerStart: { x: 375, y: 275, rot: 4 },
+        playerHit: { x: 400, y: 272, rot: 8, armRot: -25 },
+        start: { x: 438, y: 212 },
+        ctrl: { x: 515, y: 212 },
+        end: { x: 640, y: 362 },
+        miniEnd: { x: 222, y: 92.5 },
+        sound: 'push',
+      },
+      smash: {
+        name: '스매시 (Smash)',
+        shortName: '스매시',
+        tag: '필살 공격형',
+        bubble: '강력한 스매시!',
+        color: '#E11D48',
+        trailColor: '#FB7185',
+        zoneShort: '중간 코트 (중위)',
+        zoneDesc: '상대 코트 중간 코트 (강하게 내리꽂히는 중위 구역)',
+        heightLabel: '급강하 직선',
+        heightPct: 45,
+        speedLabel: '매우 빠름 (5/5)',
+        speedPct: 100,
+        desc: '최고 타점에서 온 힘을 실어 상대 코트 바닥으로 강하게 내리꽂는 결정구예요.',
+        tip: '어깨가 아니라 몸통 회전과 손목 스냅을 함께 쓰면 더 강력해져요!',
+        duration: 420,
+        playerStart: { x: 315, y: 275, rot: -5 },
+        playerHit: { x: 345, y: 225, rot: 14, armRot: 35 },
+        start: { x: 392, y: 175 },
+        ctrl: { x: 530, y: 226 },
+        end: { x: 695, y: 362 },
+        miniEnd: { x: 238, y: 92.5 },
+        sound: 'smash',
+        shake: true,
+      },
+      drop: {
+        name: '드롭 (Drop)',
+        shortName: '드롭',
+        tag: '전술 페인트',
+        bubble: '살짝 드롭!',
+        color: '#0D9488',
+        trailColor: '#2DD4BF',
+        zoneShort: '앞쪽 코트 (네트 앞)',
+        zoneDesc: '상대 코트 앞쪽 코트 (숏 서비스 라인 앞, 네트 가까운 구역)',
+        heightLabel: '낮음 (2/5)',
+        heightPct: 40,
+        speedLabel: '느림~보통 (2/5)',
+        speedPct: 40,
+        desc: '클리어·스매시처럼 보이다가 힘을 빼서 네트 바로 너머 앞쪽에 떨어뜨리는 기술이에요.',
+        tip: '상대가 뒤로 물러나 있을 때 쓰면 진짜 잘 통해요!',
+        duration: 920,
+        playerStart: { x: 315, y: 275, rot: -4 },
+        playerHit: { x: 340, y: 268, rot: 4, armRot: -45 },
+        start: { x: 382, y: 210 },
+        ctrl: { x: 495, y: 192 },
+        end: { x: 565, y: 362 },
+        miniEnd: { x: 192, y: 92.5 },
+        sound: 'drop',
+      },
+      hairpin: {
+        name: '헤어핀 (Hairpin)',
+        shortName: '헤어핀',
+        tag: '섬세한 네트',
+        bubble: '섬세한 헤어핀!',
+        color: '#7C3AED',
+        trailColor: '#A78BFA',
+        zoneShort: '네트 바로 앞 (최전위)',
+        zoneDesc: '상대 코트 네트 바로 앞 (최전위 바닥)',
+        heightLabel: '짧고 높게 꺾임 (∩)',
+        heightPct: 55,
+        speedLabel: '아주 느림 (1/5)',
+        speedPct: 20,
+        desc: '네트 바로 앞에서 셔틀콕을 살살 올려 U자 곡선으로 상대 네트 코앞에 뚝 떨어뜨리는 기술이에요.',
+        tip: '힘을 빼고 셔틀콕 밑부분을 가볍게 감아올린다는 느낌으로 쳐보세요!',
+        duration: 1050,
+        playerStart: { x: 392, y: 282, rot: 12 },
+        playerHit: { x: 416, y: 286, rot: 18, armRot: -15 },
+        start: { x: 446, y: 274 },
+        ctrl: { x: 480, y: 162 },
+        end: { x: 516, y: 362 },
+        miniEnd: { x: 175, y: 92.5 },
+        sound: 'hairpin',
+      },
+      drive: {
+        name: '드라이브 (Drive)',
+        shortName: '드라이브',
+        tag: '빠른 랠리형',
+        bubble: '빠른 드라이브!',
+        color: '#EA580C',
+        trailColor: '#FB923C',
+        zoneShort: '중간~뒤쪽 코트',
+        zoneDesc: '상대 코트 중간~뒤쪽 코트 (평평하게 빠르게 뻗어 깊숙이 낙하)',
+        heightLabel: '수평 · 낮음 (1/5)',
+        heightPct: 22,
+        speedLabel: '매우 빠름 (4.5/5)',
+        speedPct: 90,
+        desc: '셔틀콕을 네트 높이에 맞춰 수평으로 빠르게 주고받으며 주도권을 잡는 기술이에요.',
+        tip: '복식 경기에서 특히 많이 쓰이니 라켓을 항상 가슴~어깨 높이로 들고 준비해요!',
+        duration: 500,
+        playerStart: { x: 345, y: 275, rot: 3 },
+        playerHit: { x: 368, y: 275, rot: 6, armRot: 8 },
+        start: { x: 408, y: 222 },
+        ctrl: { x: 590, y: 208 },
+        end: { x: 805, y: 358 },
+        miniEnd: { x: 264, y: 92.5 },
+        sound: 'drive',
+      },
+    };
+
+    // 상태 변수
+    let audioCtx = null;
+    let soundEnabled = true;
+    let isSlowMo = false;
+    let isCompareOn = false;
+    let currentSkillKey = null;
+    let prevSkillKey = null;
+    let animFrameId = null;
+
+    // 화면 요소
+    const startScreen = document.getElementById('startScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const gripScreen = document.getElementById('gripScreen');
+    const sportsmanshipScreen = document.getElementById('sportsmanshipScreen');
+    const finalScreen = document.getElementById('finalScreen');
+
+    const startBtn = document.getElementById('startBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundText = document.getElementById('soundText');
+
+    const replayBtn = document.getElementById('replayBtn');
+    const slowMoBtn = document.getElementById('slowMoBtn');
+    const compareBtn = document.getElementById('compareBtn');
+    const stageBadge = document.getElementById('stageBadge');
+    const courtStageWrap = document.getElementById('courtStageWrap');
+
+    const playerWrapper = document.getElementById('playerWrapper');
+    const playerBody = document.getElementById('playerBody');
+    const playerShadow = document.getElementById('playerShadow');
+    const racketArmGroup = document.getElementById('racketArmGroup');
+    const speechText = document.getElementById('speechText');
+
+    const shuttlecock = document.getElementById('shuttlecock');
+    const guidePath = document.getElementById('guidePath');
+    const liveTrailPath = document.getElementById('liveTrailPath');
+    const prevTrailLayer = document.getElementById('prevTrailLayer');
+    const impactFxLayer = document.getElementById('impactFxLayer');
+    const landingMarkerLayer = document.getElementById('landingMarkerLayer');
+
+    const miniPath = document.getElementById('miniPath');
+    const miniTarget = document.getElementById('miniTarget');
+    const miniCaption = document.getElementById('miniCaption');
+
+    // 화면 전환 함수
+    function showScreen(screenEl) {
+      [startScreen, mainScreen, gripScreen, sportsmanshipScreen, finalScreen].forEach(s => s.classList.add('hidden'));
+      screenEl.classList.remove('hidden');
+      screenEl.classList.add('screen-enter');
+      window.scrollTo(0, 0);
+    }
+
+    // 오디오 초기화
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'smash') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.22);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(200, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+    }
+
+    function getBezierPoint(t, p0, p1, p2) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+        y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y,
+      };
+    }
+
+    function getBezierTangent(t, p0, p1, p2) {
+      return {
+        x: 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x),
+        y: 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y),
+      };
+    }
+
+    function buildPathString(skill) {
+      return `M ${skill.start.x} ${skill.start.y} Q ${skill.ctrl.x} ${skill.ctrl.y} ${skill.end.x} ${skill.end.y}`;
+    }
+
+    function showHitSpark(x, y, color) {
+      impactFxLayer.innerHTML = `
+        <g transform="translate(${x}, ${y})">
+          <circle cx="0" cy="0" r="18" fill="${color}" opacity="0.35">
+            <animate attributeName="r" from="6" to="34" dur="0.28s" fill="freeze"/>
+            <animate attributeName="opacity" from="0.7" to="0" dur="0.28s" fill="freeze"/>
+          </circle>
+        </g>
+      `;
+    }
+
+    function showLandingMarker(skill) {
+      const { x, y } = skill.end;
+      landingMarkerLayer.innerHTML = `
+        <g transform="translate(${x}, ${y})">
+          <ellipse cx="0" cy="0" rx="18" ry="6" fill="none" stroke="${skill.trailColor}" stroke-width="3.5" class="pulse-ring"/>
+          <ellipse cx="0" cy="0" rx="12" ry="4" fill="${skill.color}" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+      `;
+    }
+
+    function updatePrevTrail() {
+      prevTrailLayer.innerHTML = '';
+      if (!isCompareOn || !prevSkillKey || prevSkillKey === currentSkillKey) return;
+      const pSkill = SKILLS[prevSkillKey];
+      const d = buildPathString(pSkill);
+      prevTrailLayer.innerHTML = `
+        <path d="${d}" fill="none" stroke="${pSkill.trailColor}" stroke-width="4" stroke-dasharray="7,7" stroke-linecap="round"/>
+        <circle cx="${pSkill.end.x}" cy="${pSkill.end.y}" r="7" fill="${pSkill.color}" stroke="#FFFFFF" stroke-width="2"/>
+      `;
+    }
+
+    function updateInfoPanel(skill) {
+      stageBadge.textContent = `${skill.shortName} 시범 중 · ${skill.zoneShort}`;
+      speechText.textContent = skill.bubble;
+      updatePrevTrail();
+      miniPath.setAttribute('x2', skill.miniEnd.x);
+      miniPath.setAttribute('y2', skill.miniEnd.y);
+      miniPath.setAttribute('opacity', '1');
+      miniTarget.setAttribute('transform', `translate(${skill.miniEnd.x}, ${skill.miniEnd.y})`);
+      miniTarget.setAttribute('opacity', '1');
+      miniCaption.textContent = `낙하 구역: ${skill.zoneShort}`;
+    }
+
+    function playSkill(skillKey) {
+      const skill = SKILLS[skillKey];
+      if (!skill) return;
+
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      if (currentSkillKey && currentSkillKey !== skillKey) {
+        prevSkillKey = currentSkillKey;
+      }
+      currentSkillKey = skillKey;
+      replayBtn.disabled = false;
+
+      document.querySelectorAll('.skill-btn').forEach(btn => {
+        const isActive = btn.dataset.skill === skillKey;
+        btn.style.transform = isActive ? 'translateY(-3px) scale(1.03)' : '';
+        btn.style.boxShadow = isActive ? `0 6px 0 ${skill.color}` : '0 4px 0 #3B2D24';
+      });
+
+      updateInfoPanel(skill);
+
+      const pathStr = buildPathString(skill);
+      guidePath.setAttribute('d', pathStr);
+      guidePath.setAttribute('opacity', '0.45');
+      liveTrailPath.setAttribute('d', `M ${skill.start.x} ${skill.start.y}`);
+      liveTrailPath.setAttribute('stroke', skill.trailColor);
+      liveTrailPath.setAttribute('opacity', '0.95');
+      landingMarkerLayer.innerHTML = '';
+
+      playerWrapper.setAttribute('transform', `translate(${skill.playerHit.x}, ${skill.playerHit.y})`);
+      playerBody.setAttribute('transform', `rotate(${skill.playerHit.rot})`);
+      racketArmGroup.setAttribute('transform', `translate(36, 16) rotate(${skill.playerHit.armRot})`);
+      playerShadow.setAttribute('cy', 275 - skill.playerHit.y + 84);
+
+      playSound(skill.sound);
+      showHitSpark(skill.start.x, skill.start.y, skill.trailColor);
+      if (skill.shake) {
+        courtStageWrap.classList.remove('shake-impact');
+        void courtStageWrap.offsetWidth;
+        courtStageWrap.classList.add('shake-impact');
+      }
+
+      shuttlecock.setAttribute('opacity', '1');
+      const totalDuration = isSlowMo ? skill.duration * 2 : skill.duration;
+      const startTime = performance.now();
+      let liveD = `M ${skill.start.x} ${skill.start.y}`;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / totalDuration, 1);
+        const pt = getBezierPoint(progress, skill.start, skill.ctrl, skill.end);
+        const tan = getBezierTangent(progress, skill.start, skill.ctrl, skill.end);
+        const angle = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+
+        shuttlecock.setAttribute('transform', `translate(${pt.x}, ${pt.y}) rotate(${angle})`);
+        liveD += ` L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+        liveTrailPath.setAttribute('d', liveD);
+
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          animFrameId = null;
+          playSound('click');
+          showLandingMarker(skill);
+          playerWrapper.setAttribute('transform', `translate(${skill.playerStart.x}, 275)`);
+          playerBody.setAttribute('transform', `rotate(0)`);
+          playerShadow.setAttribute('cy', '84');
+          racketArmGroup.setAttribute('transform', `translate(36, 16) rotate(-30)`);
+        }
+      }
+
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    // ==================== 이벤트 리스너 설정 ====================
+    startBtn.addEventListener('click', () => {
+      initAudio();
+      playSound('click');
+      showScreen(mainScreen);
+    });
+
+    homeBtn.addEventListener('click', () => {
+      playSound('click');
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      showScreen(startScreen);
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      soundText.textContent = soundEnabled ? '소리 ON' : '소리 OFF';
+      if (soundEnabled) {
+        initAudio();
+        playSound('click');
+      }
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (currentSkillKey) playSkill(currentSkillKey);
+    });
+
+    slowMoBtn.addEventListener('click', () => {
+      isSlowMo = !isSlowMo;
+      playSound('click');
+      slowMoBtn.classList.toggle('bg-amber-200', isSlowMo);
+      slowMoBtn.classList.toggle('bg-white', !isSlowMo);
+      document.getElementById('slowMoLabel').textContent = isSlowMo ? '느리게 켜짐 (0.5x)' : '느리게 보기 (0.5x)';
+    });
+
+    compareBtn.addEventListener('click', () => {
+      isCompareOn = !isCompareOn;
+      playSound('click');
+      compareBtn.classList.toggle('bg-purple-200', isCompareOn);
+      compareBtn.classList.toggle('bg-white', !isCompareOn);
+      document.getElementById('compareLabel').textContent = isCompareOn ? '비교 켜짐' : '이전 궤적 비교';
+      updatePrevTrail();
+    });
+
+    document.querySelectorAll('.skill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        initAudio();
+        playSkill(btn.dataset.skill);
+      });
+    });
+
+    // 화면간 이동 버튼들
+    document.getElementById('toGripBtn').addEventListener('click', () => {
+      playSound('click');
+      showScreen(gripScreen);
+    });
+
+    document.getElementById('backToMainBtn').addEventListener('click', () => {
+      playSound('click');
+      showScreen(mainScreen);
+    });
+
+    document.getElementById('toSportsBtn').addEventListener('click', () => {
+      playSound('click');
+      showScreen(sportsmanshipScreen);
+    });
+
+    document.getElementById('backToGripBtn').addEventListener('click', () => {
+      playSound('click');
+      showScreen(gripScreen);
+    });
+
+    // 종료 버튼 (조건 3 -> 4)
+    document.getElementById('toFinalBtn').addEventListener('click', () => {
+      playSound('click');
+      currentDialogueIndex = 0;
+      updateDialogue();
+      showScreen(finalScreen);
+    });
+
+    // 곰돌이 순차적 대화 시스템 (조건 4)
+    const dialogueLines = [
+      "배드민턴 동아리 수업은 어땠어?",
+      "우리 동아리는 언제나 배드민턴의 단점을 보완하고 배드민턴에 흥미를 못 붙이고 운동신경이 없어서 두려워 하는 학생들을 위해 계속해서 연구할게!",
+      "그러기 위해서는 너희들의 이야기를 듣고싶어!",
+      "옆에 포스테잇에 배드민턴이 어려운 이유를 적고 간식 받아가!",
+      "우리 동아리에 와줘서 고마워! 무학이들의 내일을 늘 응원해!!"
+    ];
+    let currentDialogueIndex = 0;
+
+    const dialogueBox = document.getElementById('dialogueBox');
+    const dialogueText = document.getElementById('dialogueText');
+    const dialogueGuide = document.getElementById('dialogueGuide');
+    const restartContainer = document.getElementById('restartContainer');
+
+    function updateDialogue() {
+      dialogueText.textContent = dialogueLines[currentDialogueIndex];
+      if (currentDialogueIndex >= dialogueLines.length - 1) {
+        dialogueGuide.classList.add('hidden');
+        restartContainer.classList.remove('hidden');
+      } else {
+        dialogueGuide.classList.remove('hidden');
+        restartContainer.classList.add('hidden');
+      }
+    }
+
+    dialogueBox.addEventListener('click', (e) => {
+      // 리스타트 버튼 클릭인 경우는 대화 넘기기 방지
+      if (e.target.id === 'restartBtn') return;
+      
+      if (currentDialogueIndex < dialogueLines.length - 1) {
+        playSound('click');
+        currentDialogueIndex++;
+        updateDialogue();
+      }
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      playSound('click');
+      currentDialogueIndex = 0;
+      showScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
